@@ -304,28 +304,28 @@ For setting the filter when the texture is drawn smaller than its original size 
 
 Here's an example showing all 6 settings
 
-click to\
-change\
+click to  
+change  
 texture
 
 nearest
 
 linear
 
-nearest\
-mipmap\
+nearest  
+mipmap  
 nearest
 
-nearest\
-mipmap\
+nearest  
+mipmap  
 linear
 
-linear\
-mipmap\
+linear  
+mipmap  
 nearest
 
-linear\
-mipmap\
+linear  
+mipmap  
 linear
 
 One thing to notice is the top left and top middle using `NearestFilter` and `LinearFilter` don't use the mips. Because of that they flicker in the distance because the GPU is picking pixels from the original texture. On the left just one pixel is chosen and in the middle 4 are chosen and blended but it's not enough come up with a good representative color. The other 4 strips do better with the bottom right, `LinearMipmapLinearFilter` being best.

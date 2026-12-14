@@ -67,7 +67,6 @@ Custom materials based on `ShaderMaterial` and `RawShaderMaterial` have to imple
 Methods reading or modifying `Color` instances assume data is already in the three.js working color space, Linear-sRGB. RGB and HSL components are direct representations of data stored by the Color instance, and are never converted implicitly. Color data may be explicitly converted with *.convertLinearToSRGB()* or *.convertSRGBToLinear()*.
 
 ``` js
-
 // RGB components (no change).
 color.r = color.g = color.b = 0.5;
 console.log( color.r ); // → 0.5
@@ -81,7 +80,6 @@ console.log( color.r ); // → 0.214041140
 With *ColorManagement.enabled = true* set (recommended), certain conversions are made automatically. Because hexadecimal and CSS colors are generally sRGB, `Color` methods will automatically convert these inputs from sRGB to Linear-sRGB in setters, or convert from Linear-sRGB to sRGB when returning hexadecimal or CSS output from getters.
 
 ``` js
-
 // Hexadecimal conversion.
 color.setHex( 0x808080 );
 console.log( color.r ); // → 0.214041140

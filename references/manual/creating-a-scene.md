@@ -18,7 +18,6 @@ To actually be able to display anything with three.js, we need three things: sce
 *main.js —*
 
 ``` js
-
 import * as THREE from 'three';
 
 const scene = new THREE.Scene();
@@ -48,7 +47,6 @@ Last but not least, we add the `renderer` element to our HTML document. This is 
 *"That's all good, but where's that cube you promised?"* Let's add it now.
 
 ``` js
-
 const geometry = new THREE.BoxGeometry( 1, 1, 1 );
 const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
 const cube = new THREE.Mesh( geometry, material );
@@ -70,7 +68,6 @@ By default, when we call `scene.add()`, the thing we add will be added to the co
 If you copied the code from above into the main.js file we created earlier, you wouldn't be able to see anything. This is because we're not actually rendering anything yet. For that, we need what's called a render or animation loop.
 
 ``` js
-
 function animate( time ) {
   renderer.render( scene, camera );
 }
@@ -86,7 +83,6 @@ If you insert all the code above into the file you created before we began, you 
 Add the following code right above the `renderer.render` call in your `animate` function:
 
 ``` js
-
 cube.rotation.x = time / 2000;
 cube.rotation.y = time / 1000;
 ```
@@ -102,7 +98,6 @@ The full code is available below and as an editable \[link:https://jsfiddle.net/
 *index.html —*
 
 ``` js
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -121,7 +116,6 @@ The full code is available below and as an editable \[link:https://jsfiddle.net/
 *main.js —*
 
 ``` js
-
 import * as THREE from 'three';
 
 const scene = new THREE.Scene();

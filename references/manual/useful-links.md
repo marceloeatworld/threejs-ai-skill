@@ -5,9 +5,9 @@
 
 # Useful Links
 
-The following is a collection of links that you might find useful when learning three.js.\
-If you find something that you'd like to add here, or think that one of the links below is no longer relevant or working, feel free to click the 'edit' button in the bottom right and make some changes!\
-\
+The following is a collection of links that you might find useful when learning three.js.  
+If you find something that you'd like to add here, or think that one of the links below is no longer relevant or working, feel free to click the 'edit' button in the bottom right and make some changes!  
+  
 Note also that as three.js is under rapid development, a lot of these links will contain information that is out of date - if something isn't working as you'd expect or as one of these links says it should, check the browser console for warnings or errors. Also check the relevant docs pages.
 
 ## Help forums
@@ -51,7 +51,7 @@ Three.js officially uses the \[link:https://discourse.threejs.org/ forum\] and \
 - \[link:https://whsjs.readme.io/ Whitestorm.js\] – Modular three.js framework with AmmoNext physics plugin.
 - \[link:http://zz85.github.io/zz85-bookmarklets/threelabs.html Three.js Inspector\]
 - \[link:http://idflood.github.io/ThreeNodes.js/ ThreeNodes.js\].
-- \[link:https://marketplace.visualstudio.com/items?itemName=slevesque.shader vscode shader\] - Syntax highlighter for shader language.\
+- \[link:https://marketplace.visualstudio.com/items?itemName=slevesque.shader vscode shader\] - Syntax highlighter for shader language.  
   \[link:https://marketplace.visualstudio.com/items?itemName=bierner.comment-tagged-templates vscode comment-tagged-templates\] - Syntax highlighting for tagged template strings using comments to shader language, like: glsl.js.
 - \[link:https://github.com/MozillaReality/WebXR-emulator-extension WebXR-emulator-extension\]
 

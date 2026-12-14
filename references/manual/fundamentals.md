@@ -341,7 +341,6 @@ You can also use a CDN
 To conclude, the recommended way of using three.js is
 
 ``` html
-
 <script type="importmap">
 {
   "imports": {

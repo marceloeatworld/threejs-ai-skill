@@ -26,7 +26,6 @@ Let's find out how to integrate `WebGPURenderer` in three.js applications.
 `WebGPURenderer` has different build files so the way you import three.js changes:
 
 ``` js
-
 -  import * as THREE from 'three';
 +  import * as THREE from 'three/webgpu';
 ```
@@ -34,7 +33,6 @@ Let's find out how to integrate `WebGPURenderer` in three.js applications.
 If you are using an import map, it's recommended to change it to the following (the paths differ depending on your setup):
 
 ``` js
-
   <script type="importmap">
     {
       "imports": {
@@ -50,7 +48,6 @@ If you are using an import map, it's recommended to change it to the following (
 You can create an instance of the renderer just like with `WebGLRenderer`:
 
 ``` js
-
 const renderer = new THREE.WebGPURenderer( { antialias: true } );
 renderer.setPixelRatio( window.devicePixelRatio );
 renderer.setSize( window.innerWidth, window.innerHeight );
@@ -61,7 +58,6 @@ document.body.appendChild( renderer.domElement );
 It's important to understand that WebGPU is initialized in an asynchronous fashion. Hence, it is recommended to use `setAnimationLoop()` to define the animation loop of your app since this approach will automatically ensure the renderer is initialized when rendering the first frame. If you prefer to manage your animation loop via `window.requestAnimationFrame()` or if you have to use the renderer in your init routine, you need an additional line in the above code section.
 
 ``` js
-
 const renderer = new THREE.WebGPURenderer( { antialias: true } );
 renderer.setPixelRatio( window.devicePixelRatio );
 renderer.setSize( window.innerWidth, window.innerHeight );
@@ -76,7 +72,6 @@ Most common methods known from `WebGLRenderer` like `clear()`, `setRenderTarget(
 Like mentioned in the initial part of the guide, `WebGPURenderer` uses a WebGPU backend by default and a WebGL 2 backend as a fallback. If you want to force the usage of WebGL 2 for testing purposes or if you want to exclude the usage of WebGPU for certain reasons, you can make use of the `forceWebGL` parameter.
 
 ``` js
-
 -  const renderer = new THREE.WebGPURenderer( { antialias: true } );
 +  const renderer = new THREE.WebGPURenderer( { antialias: true, forceWebGL: true } );
 ```

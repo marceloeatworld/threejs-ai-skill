@@ -49,7 +49,6 @@ Each uniform must have a `value` property. The type of the value must correspond
 Sometimes you want to organize uniforms as `structs` in your shader code. The following style must be used so `three.js` is able to process structured uniform data.
 
 ``` js
-
 uniforms = {
   data: { 
     value: {
@@ -63,7 +62,6 @@ uniforms = {
 This definition can be mapped on the following GLSL code:
 
 ``` js
-
 struct Data { 
   vec3 position;
   vec3 direction;
@@ -76,7 +74,6 @@ uniform Data data;
 It's also possible to manage `structs` in arrays. The syntax for this use case looks like so:
 
 ``` js
-
 const entry1 = {
   position: new Vector3(),
   direction: new Vector3( 0, 0, 1 )
@@ -96,7 +93,6 @@ uniforms = {
 This definition can be mapped on the following GLSL code:
 
 ``` js
-
 struct Data { 
   vec3 position; 
   vec3 direction; 

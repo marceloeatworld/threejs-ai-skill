@@ -14,14 +14,12 @@ Using HTML is generally the easiest and fastest manner to add text. This is the 
 You can add content to a
 
 ``` js
-
 <div id="info">Description</div>
 ```
 
 and use CSS markup to position absolutely at a position above all others with a z-index especially if you are running three.js full screen.
 
 ``` js
-
 #info {
   position: absolute;
   top: 10px;
@@ -54,7 +52,7 @@ In order for this to work, however, your TextGeometry will need an instance of T
 
 ### Examples
 
-\[example:webgl_geometry_text WebGL / geometry / text\]\
+\[example:webgl_geometry_text WebGL / geometry / text\]  
 \[example:webgl_shadowmap WebGL / shadowmap\]
 
 If Typeface is down, or you want to use a font that is not there, there's a tutorial with a python script for blender that allows you to export text to Three.js's JSON format: \[link:http://www.jaanga.com/2012/03/blender-to-threejs-create-3d-text-with.html\]

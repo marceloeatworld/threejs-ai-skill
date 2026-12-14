@@ -8,7 +8,6 @@
 All objects by default automatically update their matrices if they have been added to the scene with
 
 ``` js
-
 const object = new THREE.Object3D();
 scene.add( object );
 ```
@@ -16,7 +15,6 @@ scene.add( object );
 or if they are the child of another object that has been added to the scene:
 
 ``` js
-
 const object1 = new THREE.Object3D();
 const object2 = new THREE.Object3D();
 
@@ -27,7 +25,6 @@ scene.add( object1 ); //object1 and object2 will automatically update their matr
 However, if you know the object will be static, you can disable this and update the transform matrix manually just when needed.
 
 ``` js
-
 object.matrixAutoUpdate = false;
 object.updateMatrix();
 ```
@@ -43,7 +40,6 @@ This means that if you know an attribute of your BufferGeometry will grow, say t
 If an update exceeds the pre-allocated buffer capacity, create a new geometry instead of replacing attributes with larger buffers on a geometry that has already been rendered. Dispose of the old geometry when it is no longer used to release its GPU resources.
 
 ``` js
-
 const newGeometry = new THREE.BufferGeometry().setFromPoints( newPoints );
 line.geometry.dispose();
 line.geometry = newGeometry;
@@ -52,7 +48,6 @@ line.geometry = newGeometry;
 We'll use the example of a line that gets extended at render time. We'll allocate space in the buffer for 500 vertices but draw only two at first, using `BufferGeometry.drawRange`.
 
 ``` js
-
 const MAX_POINTS = 500;
 
 // geometry
@@ -77,7 +72,6 @@ scene.add( line );
 Next we'll randomly add points to the line using a pattern like:
 
 ``` js
-
 const positionAttribute = line.geometry.getAttribute( 'position' );
 
 let x = 0, y = 0, z = 0;
@@ -96,21 +90,18 @@ for ( let i = 0; i < positionAttribute.count; i ++ ) {
 If you want to change the *number of points* rendered after the first render, do this:
 
 ``` js
-
 line.geometry.setDrawRange( 0, newValue );
 ```
 
 If you want to change the position data values after the first render, you need to set the needsUpdate flag like so:
 
 ``` js
-
 positionAttribute.needsUpdate = true; // required after the first render
 ```
 
 If you change the position data values after the initial render, you may need to recompute bounding volumes so other features of the engine like view frustum culling or helpers properly work.
 
 ``` js
-
 line.geometry.computeBoundingBox();
 line.geometry.computeBoundingSphere();
 ```
@@ -119,7 +110,7 @@ line.geometry.computeBoundingSphere();
 
 ### Examples
 
-\[example:webgl_custom_attributes WebGL / custom / attributes\]\
+\[example:webgl_custom_attributes WebGL / custom / attributes\]  
 \[example:webgl_buffergeometry_custom_attributes_particles WebGL / buffergeometry / custom / attributes / particles\]
 
 ## Materials
@@ -159,7 +150,7 @@ If the number is large (e.g. each face could be potentially different), consider
 
 ### Examples
 
-\[example:webgl_materials_car WebGL / materials / car\]\
+\[example:webgl_materials_car WebGL / materials / car\]  
 \[example:webgl_postprocessing_dof WebGL / webgl_postprocessing / dof\]
 
 ## Textures
@@ -172,7 +163,7 @@ Render targets update automatically.
 
 ### Examples
 
-\[example:webgl_materials_video WebGL / materials / video\]\
+\[example:webgl_materials_video WebGL / materials / video\]  
 \[example:webgl_rtt WebGL / rtt\]
 
 ## Cameras
@@ -187,7 +178,6 @@ A camera's position and target is updated automatically. If you need to change
 then you'll need to recompute the projection matrix:
 
 ``` js
-
 camera.aspect = window.innerWidth / window.innerHeight;
 camera.updateProjectionMatrix();
 ```
@@ -199,7 +189,6 @@ camera.updateProjectionMatrix();
 Similar to geometries you have to recompute the bounding box and sphere whenever you change the underlying data. In context of `InstancedMesh`, that happens when you transform instances via `setMatrixAt()`. You can use the same pattern like with geometries.
 
 ``` js
-
 instancedMesh.computeBoundingBox();
 instancedMesh.computeBoundingSphere();
 ```

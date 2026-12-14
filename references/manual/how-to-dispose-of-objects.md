@@ -65,5 +65,5 @@ In certain cases, there are some textures and geometries used internally by Thre
 
 ## Examples that demonstrate the usage of dispose()
 
-\[example:webgl_test_memory WebGL / test / memory\]\
-\[example:webgl_test_memory2 WebGL / test / memory2\]\
+\[example:webgl_test_memory WebGL / test / memory\]  
+\[example:webgl_test_memory2 WebGL / test / memory2\]  

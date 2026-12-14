@@ -12,7 +12,6 @@ Every three.js project needs at least one HTML file to define the webpage, and a
 - *index.html*
 
   ``` js
-
   <!DOCTYPE html>
   <html lang="en">
     <head>
@@ -32,7 +31,6 @@ Every three.js project needs at least one HTML file to define the webpage, and a
 - *main.js*
 
   ``` js
-
   import * as THREE from 'three';
 
   ...
@@ -60,11 +58,13 @@ Installing from the \[link:https://www.npmjs.com/ npm package registry\] and usi
         npm install --save-dev vite
 
     Installation added *node_modules/* and *package.json* to my project. What are they?
+
     npm uses *package.json* to describe which versions of each dependency you've installed. If you have other people working on the project with you, they can install the original versions of each dependency simply by running *npm install*. If you're using version history, commit *package.json*.
 
     npm installs the code for each dependency in a new *node_modules/* folder. When Vite builds your application, it sees imports for 'three' and pulls three.js files automatically from this folder. The *node_modules/* folder is used only during development, and shouldn't be uploaded to your web hosting provider or committed to version history.
 
     Using three.js with TypeScript
+
     Community-maintained TypeScript type definitions for three.js are available at \[link:https://github.com/three-types/three-ts-types three-types/three-ts-types\].
 
 3.  From your terminal, run:
@@ -72,6 +72,7 @@ Installing from the \[link:https://www.npmjs.com/ npm package registry\] and usi
         npx vite 
 
     What is *npx*?
+
     npx is installed with Node.js, and runs command line programs like Vite so that you don't have to search for the right file in *node_modules/* yourself. If you prefer, you can put \[link:https://vitejs.dev/guide/#command-line-interface Vite's common commands\] into the \[link:https://docs.npmjs.com/cli/v9/using-npm/scripts package.json:scripts\] list, and use *npm run dev* instead.
 
 4.  If everything went well, you'll see a URL like *http://localhost:5173* appear in your terminal, and can open that URL to see your web application.
@@ -97,7 +98,6 @@ Installing without build tools will require some changes to the project structur
 1.  We imported code from 'three' (an npm package) in *main.js*, and web browsers don't know what that means. In *index.html* we'll need to add an \[link:https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap import map\] defining where to get the package. Put the code below inside the *\<head\>\</head\>* tag, after the styles.
 
     ``` js
-
     <script type="importmap">
     {
       "imports": {
@@ -161,7 +161,6 @@ Out of the box, three.js includes the fundamentals of a 3D engine. Other three.j
 The example below shows how to import three.js with the `OrbitControls` and `GLTFLoader` addons. Where necessary, this will also be mentioned in each addon's documentation or examples.
 
 ``` js
-
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';

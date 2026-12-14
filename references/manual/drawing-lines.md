@@ -10,7 +10,6 @@ Let's say you want to draw a line or a circle, not a wireframe `Mesh`. First we 
 Here is the code that we will use:
 
 ``` js
-
 const renderer = new THREE.WebGLRenderer();
 renderer.setSize( window.innerWidth, window.innerHeight );
 document.body.appendChild( renderer.domElement );
@@ -25,7 +24,6 @@ const scene = new THREE.Scene();
 Next thing we will do is define a material. For lines we have to use `LineBasicMaterial` or `LineDashedMaterial`.
 
 ``` js
-
 //create a blue LineBasicMaterial
 const material = new THREE.LineBasicMaterial( { color: 0x0000ff } );
 ```
@@ -33,7 +31,6 @@ const material = new THREE.LineBasicMaterial( { color: 0x0000ff } );
 After material we will need a geometry with some vertices:
 
 ``` js
-
 const points = [];
 points.push( new THREE.Vector3( - 10, 0, 0 ) );
 points.push( new THREE.Vector3( 0, 10, 0 ) );
@@ -47,14 +44,12 @@ Note that lines are drawn between each consecutive pair of vertices, but not bet
 Now that we have points for two lines and a material, we can put them together to form a line.
 
 ``` js
-
 const line = new THREE.Line( geometry, material );
 ```
 
 All that's left is to add it to the scene and call `renderer.render()`.
 
 ``` js
-
 scene.add( line );
 renderer.render( scene, camera );
 ```

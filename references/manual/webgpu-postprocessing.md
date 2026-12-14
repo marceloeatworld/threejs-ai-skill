@@ -24,14 +24,12 @@ Let's find out how to integrate post-processing in three.js applications.
 First, please read the instructions in the guide about [WebGPURenderer](webgpurenderer) to correctly configure your imports. After that, you can create an instance of the render pipleine module like so:
 
 ``` js
-
 const renderPipeline = new THREE.RenderPipeline( renderer );
 ```
 
 The instance of `RenderPipeline` replaces the previous instance of `EffectComposer`. To make sure you actually use the output of the module, you have to update your animation loop like so:
 
 ``` js
-
 -  renderer.render( scene, camera );
 +  renderPipeline.render();
 ```
@@ -39,7 +37,6 @@ The instance of `RenderPipeline` replaces the previous instance of `EffectCompos
 Many post-processing setups start with a so called "scene pass" or "beauty pass" that represents the image of you rendered scene. This image should be subsequently enhanced by different effects like Bloom, Depth-of-Field or SSR. Start by importing the `pass()` TSL function from the TSL namespace and use it to create the pass.
 
 ``` js
-
 import { pass } from 'three/tsl';
 
 // in your init routine
@@ -50,7 +47,6 @@ const scenePass = pass( scene, camera );
 The basic idea of the node system is to represent materials or post-processing effects as node compositions. To configure a basic Dotscreen and RGB shift effect, you create effect nodes with TSL functions and compose them together.
 
 ``` js
-
 import { pass } from 'three/tsl';
 +  import { dotScreen } from 'three/addons/tsl/display/DotScreenNode.js';
 +  import { rgbShift } from 'three/addons/tsl/display/RGBShiftNode.js';
@@ -66,7 +62,6 @@ const scenePass = pass( scene, camera );
 When you are done, you can simply assign the final node to the `RenderPipeline` instance.
 
 ``` js
-
 renderPipeline.outputNode = rgbShiftPass;
 ```
 
@@ -75,7 +70,6 @@ renderPipeline.outputNode = rgbShiftPass;
 When using post-processing, tone mapping and color space conversion are automatically applied at the end of your effect chain. Sometimes you want full control over how and when these steps are executed though. For example if you want to apply FXAA with `FXAANode` or color grading with `Lut3DNode`, you can disable automatic tone mapping and color space conversion and apply it via `renderOutput()` by yourself.
 
 ``` js
-
 import { pass, renderOutput } from 'three/tsl';
 import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
 
@@ -100,7 +94,6 @@ It is not mandatory to use `renderOutput()`, you can also implement a custom ton
 The new post-processing stack has built-in Multiple Render Targets (MRT) support which is crucial for more advanced setups. MRT allows you to produce multiple outputs in a single render pass. So for example when rendering your scene with TRAA, you need below setup to prepare the inputs for the anti-aliasing.
 
 ``` js
-
 import { pass, mrt, output, velocity } from 'three/tsl';
 
 // in your init routine
@@ -115,7 +108,6 @@ scenePass.setMRT( mrt( {
 The configuration object you assign to the `mrt()` TSL function describes the different outputs of the pass. In this case, we save the default output (the scene's beauty) and scene's velocity since we want to setup a TRAA. If you also require the scene's depth, there is no need to configure it as a MRT output. You get it for free in your default output pass if you request it in your app. If you know want to use these outputs in subsequent effects, you can query them as texture nodes.
 
 ``` js
-
 import { traa } from 'three/addons/tsl/display/TRAANode.js';
 
 // in your init routine
@@ -131,7 +123,6 @@ renderPipeline.outputNode = traaPass;
 The MRT configuration varies depending on your setup. There are many different TSL objects like `output`, `velocity`, `normalView` or `emissive` than you can use to save per-fragment data in MRT attachments. To improve performance and avoid hitting memory restrictions, it's important to pack and optimize your data in complex MRT setups. By default all attachments are RGBA16 (Half-Float) in precision which is not necessary for all types of data. As an example, below code queries the `diffuseColor` attachment and sets its format to RGBA8 which cuts down the memory and bandwidth by half.
 
 ``` js
-
 const diffuseTexture = scenePass.getTexture( 'diffuseColor' );
 diffuseTexture.type = THREE.UnsignedByteType;
 ```
@@ -139,7 +130,6 @@ diffuseTexture.type = THREE.UnsignedByteType;
 Below setup for Scree-Space Reflections (SSR) converts the default FP16 normals into RGBA8 colors and packs metalness/roughness into a single attachment. The usage of the `sample()` TSL functions allows to implement custom unpacking. In this instance, it converts the color back to a (normalized) direction vector.
 
 ``` js
-
 scenePass.setMRT( mrt( {
   output: output,
   normal: packNormalToRGB( normalView ),

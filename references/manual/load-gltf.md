@@ -125,7 +125,7 @@ gltfLoader.load('resources/models/cartoon_lowpoly_small_city_free_pack/scene.glt
 
 [Running that](../examples/load-gltf-dump-scenegraph.html) I got this listing
 
-```
+``` text
 OSG_Scene [Scene]
   └─RootNode_(gltf_orientation_matrix) [Object3D]
     └─RootNode_(model_correction_matrix) [Object3D]
@@ -168,7 +168,7 @@ OSG_Scene [Scene]
 
 From that we can see all the cars happen to be under a parent called `"Cars"`
 
-```
+``` text
 *          ├─Cars [Object3D]
           │ ├─CAR_03_1 [Object3D]
           │ │ └─CAR_03_1_World_ap_0 [Mesh]
@@ -418,7 +418,7 @@ function dumpObject(obj, lines, isLast = true, prefix = '') {
 
 And the result from [running it](../examples/load-gltf-dump-scenegraph-extra.html)
 
-```
+``` text
 OSG_Scene [Scene]
   │   pos: 0.000, 0.000, 0.000
   │   rot: 0.000, 0.000, 0.000
@@ -459,7 +459,7 @@ The moral of that is I should have probably downloaded the .blend file and expor
 
 All these nodes at the top
 
-```
+``` text
 OSG_Scene [Scene]
   │   pos: 0.000, 0.000, 0.000
   │   rot: 0.000, 0.000, 0.000

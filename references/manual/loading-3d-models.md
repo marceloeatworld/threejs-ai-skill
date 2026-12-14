@@ -39,14 +39,12 @@ When glTF is not an option, popular formats such as FBX, OBJ, or COLLADA are als
 Only a few loaders (e.g. `ObjectLoader`) are included by default with three.js — others should be added to your app individually.
 
 ``` js
-
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 ```
 
 Once you've imported a loader, you're ready to add a model to your scene. Syntax varies among different loaders — when using another format, check the examples and documentation for that loader. For glTF, usage with global scripts would be:
 
 ``` js
-
 const loader = new GLTFLoader();
 
 loader.load( 'path/to/model.glb', function ( gltf ) {

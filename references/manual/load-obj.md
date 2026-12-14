@@ -54,7 +54,7 @@ The .OBJ loader can be passed an object of name / material pairs. When it loads 
 
 Sometimes .OBJ files come with a .MTL file that defines materials. In our case the exporter also created a .MTL file. .MTL format is plain ASCII so it's easy to look at. Looking at it here
 
-```
+``` mtl
 # Blender MTL File: 'windmill_001.blend'
 # Material Count: 2
 
@@ -196,7 +196,7 @@ Looking at the textures there are 2 textures labelled NOR for NORmal map. And lo
 
 Looking at [the source for the MTLLoader](https://github.com/mrdoob/three.js/blob/1a560a3426e24bbfc9ca1f5fb0dfb4c727d59046/examples/js/loaders/MTLLoader.js#L432) it expects the keyword `norm` for normal maps so let's edit the .MTL file
 
-```
+``` mtl
 # Blender MTL File: 'windmill_001.blend'
 # Material Count: 2
 
@@ -396,7 +396,7 @@ and now we can see this windmill
 
 Let's add the materials back. Like before there is a .MTL file that references some textures but looking at the files I quickly see an issue.
 
-```
+``` shell
  $ ls -l windmill
  -rw-r--r--@ 1 gregg  staff       299 May 20  2009 windmill.mtl
  -rw-r--r--@ 1 gregg  staff    142989 May 20  2009 windmill.obj
@@ -417,7 +417,7 @@ I'm pretty sure for our purposes converting them to .JPG will be the best option
 
 Loading the files up they were each 2048x2048. That seemed like a waste to me but of course it depends on your use case. I made them each 1024x1024 and saved them at a 50% quality setting in Photoshop. Getting a file listing
 
-```
+``` shell
  $ ls -l ../threejs.org/manual/examples/resources/models/windmill
  -rw-r--r--@ 1 gregg  staff     299 May 20  2009 windmill.mtl
  -rw-r--r--@ 1 gregg  staff  142989 May 20  2009 windmill.obj
@@ -430,7 +430,7 @@ We went from 36meg to 0.55meg! Of course the artist might not be pleased with th
 
 Now, to use the .MTL file we need to edit it to reference the .JPG files instead of the .TGA files. Fortunately it's a simple text file so it's easy to edit
 
-```
+``` mtl
 newmtl blinn1SG
 Ka 0.10 0.10 0.10
 
@@ -492,7 +492,7 @@ Issue \#1: The three [`MTLLoader`](https://threejs.org/docs/#examples/loaders/MT
 
 That's a useful feature but looking a the .MTL file above the line
 
-```
+``` mtl
 Kd 0.00 0.00 0.00
 ```
 
@@ -500,7 +500,7 @@ sets the diffuse color to 0. Texture map \* 0 = black! It's possible the modelin
 
 To fix this we can change the line to
 
-```
+``` mtl
 Kd 1.00 1.00 1.00
 ```
 
@@ -512,7 +512,7 @@ The line that starts with `Ks` specifies the specular color. It's likely the mod
 
 Like above we can fix that by editing the .MTL file like this.
 
-```
+``` mtl
 -Ks 0.00 0.00 0.00
 +Ks 1.00 1.00 1.00
 ```
@@ -521,7 +521,7 @@ Issue \#3: The `windmill_normal.jpg` is a normal map not a bump map.
 
 Just like above we just need to edit the .MTL file
 
-```
+``` mtl
 -map_bump windmill_normal.jpg
 -bump windmill_normal.jpg
 +norm windmill_normal.jpg

@@ -14,7 +14,6 @@ Here's some brief refreshers and notes
 es6 modules can be loaded via the `import` keyword in a script or inline via a `<script type="module">` tag. Here's an example
 
 ``` html
-
 <script type="importmap">
 {
   "imports": {

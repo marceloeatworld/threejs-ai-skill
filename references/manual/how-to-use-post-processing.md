@@ -14,7 +14,6 @@ three.js provides a complete post-processing solution via `EffectComposer` to im
 The first step in the process is to import all necessary files from the examples directory. The guide assumes you are using the official \[link:https://www.npmjs.com/package/three npm package\] of three.js. For our basic demo in this guide we need the following files.
 
 ``` js
-
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GlitchPass } from 'three/addons/postprocessing/GlitchPass.js';
@@ -24,14 +23,12 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 After all files are successfully imported, we can create our composer by passing in an instance of `WebGLRenderer`.
 
 ``` js
-
 const composer = new EffectComposer( renderer );
 ```
 
 When using a composer, it's necessary to change the application's animation loop. Instead of calling the render method of `WebGLRenderer`, we now use the respective counterpart of `EffectComposer`.
 
 ``` js
-
 function animate() {
 
   requestAnimationFrame( animate );
@@ -44,7 +41,6 @@ function animate() {
 Our composer is now ready so it's possible to configure the chain of post-processing passes. These passes are responsible for creating the final visual output of the application. They are processed in order of their addition/insertion. In our example, the instance of `RenderPass` is executed first, then the instance of `GlitchPass` and finally `OutputPass`. The last enabled pass in the chain is automatically rendered to the screen. The setup of the passes looks like so:
 
 ``` js
-
 const renderPass = new RenderPass( scene, camera );
 composer.addPass( renderPass );
 
@@ -66,7 +62,6 @@ You can use a wide range of pre-defined post-processing passes provided by the e
 Sometimes you want to write a custom post-processing shader and include it into the chain of post-processing passes. For this scenario, you can utilize `ShaderPass`. After importing the file and your custom shader, you can use the following code to setup the pass.
 
 ``` js
-
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { LuminosityShader } from 'three/addons/shaders/LuminosityShader.js';
 
