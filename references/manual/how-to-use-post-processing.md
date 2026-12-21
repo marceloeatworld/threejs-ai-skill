@@ -1,5 +1,5 @@
 <!-- source: https://threejs.org/manual/#en/how-to-use-post-processing -->
-<!-- three.js r187 (7e89746, 2026-10-30 16:56:52 +0900) -->
+<!-- three.js r188 (ef8cc64, 2026-12-21 11:31:36 +0700) -->
 <!-- license: MIT, three.js authors (https://github.com/mrdoob/three.js/blob/dev/LICENSE) -->
 <!-- converted from manual/pages/how-to-use-post-processing.html by scripts/generate-references.sh - DO NOT EDIT MANUALLY -->
 
@@ -56,6 +56,8 @@ composer.addPass( outputPass );
 ## Built-in Passes
 
 You can use a wide range of pre-defined post-processing passes provided by the engine. They are located in the \[link:https://github.com/mrdoob/three.js/tree/dev/examples/jsm/postprocessing postprocessing\] directory.
+
+For screen-space effects such as ambient occlusion (GTAO and SSAO), use `WebGPURenderer` (which automatically falls back to WebGL 2) with `RenderPipeline` instead. See the [Post-Processing with WebGPURenderer](webgpu-postprocessing.html) guide and the \[link:https://threejs.org/examples/webgpu_postprocessing_ao.html WebGPU ambient occlusion example\].
 
 ## Custom Passes
 

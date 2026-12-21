@@ -1,5 +1,5 @@
 <!-- source: https://threejs.org/manual/#en/libraries-and-plugins -->
-<!-- three.js r187 (7e89746, 2026-10-30 16:56:52 +0900) -->
+<!-- three.js r188 (ef8cc64, 2026-12-21 11:31:36 +0700) -->
 <!-- license: MIT, three.js authors (https://github.com/mrdoob/three.js/blob/dev/LICENSE) -->
 <!-- converted from manual/pages/libraries-and-plugins.html by scripts/generate-references.sh - DO NOT EDIT MANUALLY -->
 
@@ -10,7 +10,7 @@ Listed here are externally developed compatible libraries and plugins for three.
 ### Physics
 
 - \[link:https://github.com/lo-th/Oimo.js/ Oimo.js\]
-- \[link:https://enable3d.io/ enable3d\]
+- \[link:https://enable3d.github.io/ enable3d\]
 - \[link:https://github.com/kripken/ammo.js/ ammo.js\]
 - \[link:https://github.com/pmndrs/cannon-es cannon-es\]
 - \[link:https://rapier.rs/ rapier\]

@@ -1,5 +1,5 @@
 <!-- source: https://threejs.org/manual/#en/loading-3d-models -->
-<!-- three.js r187 (7e89746, 2026-10-30 16:56:52 +0900) -->
+<!-- three.js r188 (ef8cc64, 2026-12-21 11:31:36 +0700) -->
 <!-- license: MIT, three.js authors (https://github.com/mrdoob/three.js/blob/dev/LICENSE) -->
 <!-- converted from manual/pages/loading-3d-models.html by scripts/generate-references.sh - DO NOT EDIT MANUALLY -->
 
@@ -20,7 +20,7 @@ Where possible, we recommend using glTF (GL Transmission Format). Both .GLB and 
 Public-domain glTF files are available on sites like [Sketchfab](https://sketchfab.com/models?features=downloadable&sort_by=-likeCount&type=models), or various tools include glTF export:
 
 - [Blender](https://www.blender.org/) by the Blender Foundation
-- [Substance Painter](https://www.allegorithmic.com/products/substance-painter) by Allegorithmic
+- [Substance 3D Painter](https://www.adobe.com/products/substance3d/apps/painter.html) by Adobe
 - [Modo](https://www.foundry.com/products/modo) by Foundry
 - [Toolbag](https://www.marmoset.co/toolbag/) by Marmoset
 - [Houdini](https://www.sidefx.com/products/houdini/) by SideFX

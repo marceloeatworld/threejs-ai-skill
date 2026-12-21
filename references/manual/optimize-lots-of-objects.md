@@ -1,5 +1,5 @@
 <!-- source: https://threejs.org/manual/#en/optimize-lots-of-objects -->
-<!-- three.js r187 (7e89746, 2026-10-30 16:56:52 +0900) -->
+<!-- three.js r188 (ef8cc64, 2026-12-21 11:31:36 +0700) -->
 <!-- license: MIT, three.js authors (https://github.com/mrdoob/three.js/blob/dev/LICENSE) -->
 <!-- converted from manual/pages/optimize-lots-of-objects.html by scripts/generate-references.sh - DO NOT EDIT MANUALLY -->
 
@@ -9,9 +9,9 @@ This article is part of a series of articles about three.js. The first article i
 
 There are many ways to optimize things for three.js. One way is often referred to as *merging geometry*. Every [`Mesh`](https://threejs.org/docs/#api/en/objects/Mesh) you create and three.js represents 1 or more requests by the system to draw something. Drawing 2 things has more overhead than drawing 1 even if the results are the same so one way to optimize is to merge meshes.
 
-Let's show an example of when this is a good solution for an issue. Let's re-create the [WebGL Globe](https://globe.chromeexperiments.com/).
+Let's show an example of when this is a good solution for an issue. Let's re-create the [WebGL Globe](https://experiments.withgoogle.com/chrome/globe).
 
-The first thing we need to do is get some data. The WebGL Globe said the data they use comes from [SEDAC](http://sedac.ciesin.columbia.edu/gpw/). Checking out the site I saw there was [demographic data in a grid format](https://beta.sedac.ciesin.columbia.edu/data/set/gpw-v4-basic-demographic-characteristics-rev10). I downloaded the data at 60 minute resolution. Then I took a look at the data
+The first thing we need to do is get some data. The WebGL Globe said the data they use comes from [SEDAC](https://www.earthdata.nasa.gov/data/projects/gpw). Checking out the site I saw there was [demographic data in a grid format](https://www.earthdata.nasa.gov/data/catalog/sedac-ciesin-sedac-gpwv4-bdc-r10-4.10). I downloaded the data at 60 minute resolution. Then I took a look at the data
 
 It looks like this
 

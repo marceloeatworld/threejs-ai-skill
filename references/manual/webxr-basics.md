@@ -1,5 +1,5 @@
 <!-- source: https://threejs.org/manual/#en/webxr-basics -->
-<!-- three.js r187 (7e89746, 2026-10-30 16:56:52 +0900) -->
+<!-- three.js r188 (ef8cc64, 2026-12-21 11:31:36 +0700) -->
 <!-- license: MIT, three.js authors (https://github.com/mrdoob/three.js/blob/dev/LICENSE) -->
 <!-- converted from manual/pages/webxr-basics.html by scripts/generate-references.sh - DO NOT EDIT MANUALLY -->
 
@@ -152,7 +152,7 @@ Just to mention some of the issues
 
     If you wear eye glasses then you'll need to read the reviews to see if a particular headset works well with eye glasses.
 
-I really can't make any recommendations unfortunately. [Google has some cheap recommendations made from cardboard](https://vr.google.com/cardboard/get-cardboard/) some of them as low as \$5 so maybe start there and if you enjoy it then consider upgrading. \$5 is like the price of 1 coffee so seriously, give it try!
+I really can't make any recommendations unfortunately. [Google has some cheap recommendations made from cardboard](https://arvr.google.com/cardboard/) some of them as low as \$5 so maybe start there and if you enjoy it then consider upgrading. \$5 is like the price of 1 coffee so seriously, give it try!
 
 There are also 3 basic types of devices.
 

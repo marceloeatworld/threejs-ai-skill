@@ -1,5 +1,5 @@
 <!-- source: https://threejs.org/manual/#en/primitives -->
-<!-- three.js r187 (7e89746, 2026-10-30 16:56:52 +0900) -->
+<!-- three.js r188 (ef8cc64, 2026-12-21 11:31:36 +0700) -->
 <!-- license: MIT, three.js authors (https://github.com/mrdoob/three.js/blob/dev/LICENSE) -->
 <!-- converted from manual/pages/primitives.html by scripts/generate-references.sh - DO NOT EDIT MANUALLY -->
 
@@ -9,7 +9,7 @@ This article is one in a series of articles about three.js. The first article wa
 
 Three.js has a large number of primitives. Primitives are generally 3D shapes that are generated at runtime with a bunch of parameters.
 
-It's common to use primitives for things like a sphere for a globe or a bunch of boxes to draw a 3D graph. It's especially common to use primitives to experiment and get started with 3D. For the majority of 3D apps it's more common to have an artist make 3D models in a 3D modeling program like [Blender](https://blender.org) or [Maya](https://www.autodesk.com/products/maya/) or [Cinema 4D](https://www.maxon.net/en-us/products/cinema-4d/). Later in this series we'll cover making and loading data from several 3D modeling programs. For now let's go over some of the available primitives.
+It's common to use primitives for things like a sphere for a globe or a bunch of boxes to draw a 3D graph. It's especially common to use primitives to experiment and get started with 3D. For the majority of 3D apps it's more common to have an artist make 3D models in a 3D modeling program like [Blender](https://blender.org) or [Maya](https://www.autodesk.com/products/maya/) or [Cinema 4D](https://www.maxon.net/en/cinema-4d). Later in this series we'll cover making and loading data from several 3D modeling programs. For now let's go over some of the available primitives.
 
 Many of the primitives below have defaults for some or all of their parameters so you can use more or less depending on your needs.
 
